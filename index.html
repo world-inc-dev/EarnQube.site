@@ -111,7 +111,25 @@
     .section-head p { color: var(--muted); font-size: 14px; }
     .activity-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
 
-    .activity-media { position:relative; display:block; width:100%; height:142px; margin:16px 0 2px; overflow:hidden; border-radius:14px; background:#202923; border:1px solid rgba(255,255,255,.09); }
+
+    .activity-media { appearance:none; padding:0; cursor:pointer; text-align:left; color:inherit; }
+    .activity-media:focus-visible { outline:3px solid #6451e8; outline-offset:3px; }
+    .preview-modal[aria-hidden="true"] { display:none; }
+    .preview-modal { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:18px; }
+    .preview-backdrop { position:absolute; inset:0; background:rgba(9,10,20,.78); backdrop-filter:blur(9px); }
+    .preview-dialog { position:relative; z-index:1; width:min(100%,620px); max-height:92vh; overflow:auto; padding:24px; border:1px solid rgba(255,255,255,.85); border-radius:24px; background:linear-gradient(145deg,#fff,#f7efff); box-shadow:0 25px 90px rgba(0,0,0,.35); color:#17172d; }
+    .preview-close { position:absolute; right:15px; top:12px; width:38px; height:38px; border:0; border-radius:50%; background:#eeeaff; color:#4031b4; font-size:25px; cursor:pointer; }
+    .preview-heading { padding-right:42px; } .preview-kicker { color:#5744db; font-size:10px; font-weight:900; letter-spacing:1.4px; }
+    .preview-heading h2 { margin:6px 0; font-size:25px; } .preview-heading p { margin:0 0 16px; color:#62627c; font-size:13px; }
+    .preview-stage { overflow:hidden; border-radius:16px; background:#10131a; aspect-ratio:16/9; display:grid; place-items:center; }
+    .preview-stage img,.preview-stage video { display:block; width:100%; height:100%; object-fit:cover; }
+    .preview-countdown { margin:12px 0 0; color:#5744db; font-size:12px; font-weight:900; text-align:center; }
+    .preview-lock { margin-top:15px; padding:20px; border:1px solid rgba(101,81,232,.18); border-radius:16px; background:linear-gradient(135deg,#f0edff,#fff0fa); text-align:center; }
+    .preview-lock[hidden] { display:none; } .preview-lock-icon { font-size:25px; }
+    .preview-lock h3 { margin:7px 0; font:800 20px Manrope,sans-serif; } .preview-lock p { max-width:430px; margin:0 auto 15px; color:#62627c; font-size:12px; }
+    .preview-lock .btn { margin:auto; } .preview-login { display:block; margin-top:12px; color:#5744db; font-size:12px; font-weight:800; }
+    @media(max-width:520px) { .preview-dialog { padding:18px; } .preview-heading h2 { font-size:21px; } }
+\n    .activity-media { position:relative; display:block; width:100%; height:142px; margin:16px 0 2px; overflow:hidden; border-radius:14px; background:#202923; border:1px solid rgba(255,255,255,.09); }
     .activity-media img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
     .activity-card:hover .activity-media img { transform:scale(1.045); }
     .media-label { position:absolute; left:10px; bottom:10px; display:inline-flex; align-items:center; gap:6px; padding:6px 9px; border-radius:7px; color:#fff; background:rgba(8,13,10,.78); backdrop-filter:blur(8px); font-size:9px; font-weight:800; letter-spacing:.7px; }
@@ -685,16 +703,16 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
         <div class="activity-grid">
         <div class="activity-grid">
           <article class="activity-card featured">
-            <div class="activity-top"><span class="activity-icon">🎵</span><span class="money-tag">UGX 500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=TikTok%20campaign%20video" target="_blank" rel="noopener noreferrer" aria-label="View TikTok Likes media examples"><img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=900&q=82" alt="TikTok Likes — realistic TikTok campaign video photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <div class="activity-top"><span class="activity-icon">🎵</span><span class="money-tag">UGX 1,000</span></div>
+            <button type="button" class="activity-media" aria-label="View TikTok Likes media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=900&q=82" alt="TikTok Likes — realistic TikTok campaign video photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>TikTok Likes</h3>
-            <p>Like eligible campaign content where paid engagement is permitted, and earn UGX 500 per approved like.</p>
-            <div class="activity-meta">UGX 500 per approved, permitted campaign task</div>
+            <p>Like eligible campaign content where paid engagement is permitted, and earn UGX 1,000 per approved like.</p>
+            <div class="activity-meta">UGX 1,000 per approved, permitted campaign task</div>
             <a class="activity-link" href="https://lofthela.com/user/register.php?ref=Payee">Explore campaign tasks <span>→</span></a>
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">💬</span><span class="money-tag">UGX 1,000</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=TikTok%20creator%20discussion" target="_blank" rel="noopener noreferrer" aria-label="View TikTok Comments media examples"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82" alt="TikTok Comments — realistic TikTok creator discussion photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View TikTok Comments media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82" alt="TikTok Comments — realistic TikTok creator discussion photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>TikTok Comments</h3>
             <p>Comment genuinely on eligible campaign content where paid engagement is permitted, and earn UGX 1,000 per approved comment.</p>
             <div class="activity-meta">UGX 1,000 per approved, permitted comment task</div>
@@ -702,7 +720,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">▶️</span><span class="money-tag">UGX 500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=YouTube%20creator%20video" target="_blank" rel="noopener noreferrer" aria-label="View YouTube Likes media examples"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=82" alt="YouTube Likes — realistic YouTube creator video photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View YouTube Likes media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=82" alt="YouTube Likes — realistic YouTube creator video photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>YouTube Likes</h3>
             <p>Like eligible campaign content where paid engagement is permitted, and earn UGX 500 per approved like.</p>
             <div class="activity-meta">UGX 500 per approved, permitted campaign task</div>
@@ -710,7 +728,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">💬</span><span class="money-tag">UGX 1,000</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=YouTube%20video%20discussion" target="_blank" rel="noopener noreferrer" aria-label="View YouTube Comments media examples"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=82" alt="YouTube Comments — realistic YouTube video discussion photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View YouTube Comments media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=82" alt="YouTube Comments — realistic YouTube video discussion photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>YouTube Comments</h3>
             <p>Comment genuinely on eligible campaign content where paid engagement is permitted, and earn UGX 1,000 per approved comment.</p>
             <div class="activity-meta">UGX 1,000 per approved, permitted comment task</div>
@@ -718,7 +736,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">📸</span><span class="money-tag">UGX 500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=Instagram%20photo%20campaign" target="_blank" rel="noopener noreferrer" aria-label="View Instagram Likes media examples"><img src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=900&q=82" alt="Instagram Likes — realistic Instagram photo campaign photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Instagram Likes media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=900&q=82" alt="Instagram Likes — realistic Instagram photo campaign photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Instagram Likes</h3>
             <p>Like eligible campaign content where paid engagement is permitted, and earn UGX 500 per approved like.</p>
             <div class="activity-meta">UGX 500 per approved, permitted campaign task</div>
@@ -726,7 +744,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">💬</span><span class="money-tag">UGX 1,000</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=Instagram%20creator%20discussion" target="_blank" rel="noopener noreferrer" aria-label="View Instagram Comments media examples"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=82" alt="Instagram Comments — realistic Instagram creator discussion photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Instagram Comments media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=82" alt="Instagram Comments — realistic Instagram creator discussion photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Instagram Comments</h3>
             <p>Comment genuinely on eligible campaign content where paid engagement is permitted, and earn UGX 1,000 per approved comment.</p>
             <div class="activity-meta">UGX 1,000 per approved, permitted comment task</div>
@@ -734,7 +752,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">𝕏</span><span class="money-tag">UGX 500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=social%20media%20campaign" target="_blank" rel="noopener noreferrer" aria-label="View Twitter Likes media examples"><img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?auto=format&fit=crop&w=900&q=82" alt="Twitter Likes — realistic social media campaign photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Twitter Likes media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?auto=format&fit=crop&w=900&q=82" alt="Twitter Likes — realistic social media campaign photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Twitter Likes</h3>
             <p>Like eligible campaign content where paid engagement is permitted, and earn UGX 500 per approved like.</p>
             <div class="activity-meta">UGX 500 per approved, permitted campaign task</div>
@@ -742,7 +760,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">💬</span><span class="money-tag">UGX 1,000</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=social%20media%20discussion" target="_blank" rel="noopener noreferrer" aria-label="View Twitter Comments media examples"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82" alt="Twitter Comments — realistic social media discussion photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Twitter Comments media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82" alt="Twitter Comments — realistic social media discussion photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Twitter Comments</h3>
             <p>Comment genuinely on eligible campaign content where paid engagement is permitted, and earn UGX 1,000 per approved comment.</p>
             <div class="activity-meta">UGX 1,000 per approved, permitted comment task</div>
@@ -774,7 +792,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
 
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">🎬</span><span class="money-tag">UGX 2,000</span></div>
-            <a class="activity-media has-video" href="https://www.youtube.com/results?search_query=sponsored%20creator%20video" target="_blank" rel="noopener noreferrer" aria-label="View Sponsored Video Posting media examples"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=82" alt="Sponsored Video Posting — realistic sponsored creator video photo" loading="lazy" decoding="async"><span class="media-label"><span aria-hidden="true">▶</span> VIDEO EXAMPLES</span></a>
+            <button type="button" class="activity-media has-video" aria-label="View Sponsored Video Posting media examples" data-preview="video"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=82" alt="Sponsored Video Posting — realistic sponsored creator video photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span> VIDEO EXAMPLES</span></button>
             <h3>Sponsored Video Posting</h3>
             <p>Create original videos for approved campaigns on TikTok, YouTube, Instagram and other supported platforms. Follow campaign briefs and disclose sponsorships clearly.</p>
             <div class="activity-meta">UGX 2,000 per approved sponsored post</div>
@@ -782,7 +800,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">▶️</span><span class="money-tag">Campaign rate</span></div>
-            <a class="activity-media has-video" href="https://www.youtube.com/results?search_query=sponsored%20video%20examples" target="_blank" rel="noopener noreferrer" aria-label="View Sponsored Video Viewing media examples"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=82" alt="Sponsored Video Viewing — realistic sponsored video examples photo" loading="lazy" decoding="async"><span class="media-label"><span aria-hidden="true">▶</span> VIDEO EXAMPLES</span></a>
+            <button type="button" class="activity-media has-video" aria-label="View Sponsored Video Viewing media examples" data-preview="video"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=82" alt="Sponsored Video Viewing — realistic sponsored video examples photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span> VIDEO EXAMPLES</span></button>
             <h3>Sponsored Video Viewing</h3>
             <p>Watch sponsored videos and complete a simple content question or research check. Payments come from funded campaigns, not automatic payments from social networks.</p>
             <div class="activity-meta">Money shown for each approved campaign</div>
@@ -790,7 +808,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">💬</span><span class="money-tag">UGX 10,000</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=moderated%20online%20group%20discussion" target="_blank" rel="noopener noreferrer" aria-label="View Moderated Chat Activity media examples"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=82" alt="Moderated Chat Activity — realistic moderated online group discussion photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Moderated Chat Activity media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=82" alt="Moderated Chat Activity — realistic moderated online group discussion photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Moderated Chat Activity</h3>
             <p>Take part in a structured, moderated conversation activity with approved participants. Keep all communication on the platform and never share private contact details, passwords or personal information.</p>
             <div class="activity-meta">Amount for an approved qualifying session</div>
@@ -798,7 +816,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">🎵</span><span class="money-tag">UGX 5,000</span></div>
-            <a class="activity-media has-video" href="https://www.youtube.com/results?search_query=TikTok%20video%20examples" target="_blank" rel="noopener noreferrer" aria-label="View TikTok Video Tasks media examples"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=900&q=82" alt="TikTok Video Tasks — realistic TikTok video examples photo" loading="lazy" decoding="async"><span class="media-label"><span aria-hidden="true">▶</span> VIDEO EXAMPLES</span></a>
+            <button type="button" class="activity-media has-video" aria-label="View TikTok Video Tasks media examples" data-preview="video"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=900&q=82" alt="TikTok Video Tasks — realistic TikTok video examples photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span> VIDEO EXAMPLES</span></button>
             <h3>TikTok Video Tasks</h3>
             <p>Watch assigned TikTok clips and complete the task instructions, such as answering a short question about the content. No likes, follows or artificial engagement are required.</p>
             <div class="activity-meta">Amount per approved video task</div>
@@ -806,7 +824,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">▶️</span><span class="money-tag">UGX 5,000</span></div>
-            <a class="activity-media has-video" href="https://www.youtube.com/results?search_query=YouTube%20video%20examples" target="_blank" rel="noopener noreferrer" aria-label="View YouTube Video Tasks media examples"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=82" alt="YouTube Video Tasks — realistic YouTube video examples photo" loading="lazy" decoding="async"><span class="media-label"><span aria-hidden="true">▶</span> VIDEO EXAMPLES</span></a>
+            <button type="button" class="activity-media has-video" aria-label="View YouTube Video Tasks media examples" data-preview="video"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=82" alt="YouTube Video Tasks — realistic YouTube video examples photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span> VIDEO EXAMPLES</span></button>
             <h3>YouTube Video Tasks</h3>
             <p>Watch selected YouTube content and complete the related viewing task or content question. Tasks should not require fake views, likes, comments or subscriptions.</p>
             <div class="activity-meta">Amount per approved video task</div>
@@ -814,7 +832,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">📢</span><span class="money-tag">UGX 2,000</span></div>
-            <a class="activity-media has-video" href="https://www.youtube.com/results?search_query=sponsored%20content%20campaign" target="_blank" rel="noopener noreferrer" aria-label="View Sponsored Content Tasks media examples"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=82" alt="Sponsored Content Tasks — realistic sponsored content campaign photo" loading="lazy" decoding="async"><span class="media-label"><span aria-hidden="true">▶</span> VIDEO EXAMPLES</span></a>
+            <button type="button" class="activity-media has-video" aria-label="View Sponsored Content Tasks media examples" data-preview="video"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=82" alt="Sponsored Content Tasks — realistic sponsored content campaign photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span> VIDEO EXAMPLES</span></button>
             <h3>Sponsored Content Tasks</h3>
             <p>View eligible sponsored content through approved task partners and follow the stated instructions. Do not click ads repeatedly or interact with ads in ways that breach advertiser rules.</p>
             <div class="activity-meta">Amount per approved sponsored-content task</div>
@@ -822,7 +840,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">⚽</span><span class="money-tag">UGX 5,000</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=football%20gaming%20challenge" target="_blank" rel="noopener noreferrer" aria-label="View Dream League Soccer (DLS) media examples"><img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=900&q=82" alt="Dream League Soccer (DLS) — realistic football gaming challenge photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Dream League Soccer (DLS) media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=900&q=82" alt="Dream League Soccer (DLS) — realistic football gaming challenge photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Dream League Soccer (DLS)</h3>
             <p>Take part in DLS skill challenges, match objectives or community competitions when available. Check the task rules and money before participating.</p>
             <div class="activity-meta">Amount per approved qualifying challenge</div>
@@ -830,7 +848,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card featured">
             <div class="activity-top"><span class="activity-icon">📲</span><span class="money-tag">UGX 2,500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=WhatsApp%20status%20promotion" target="_blank" rel="noopener noreferrer" aria-label="View WhatsApp Status Promotion media examples"><img src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=900&q=82" alt="WhatsApp Status Promotion — realistic WhatsApp status promotion photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View WhatsApp Status Promotion media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=900&q=82" alt="WhatsApp Status Promotion — realistic WhatsApp status promotion photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>WhatsApp Status Promotion</h3>
             <p>Share an approved EarnQube or partner campaign on your WhatsApp Status. Follow the campaign instructions and submit the required proof for review.</p>
             <div class="activity-meta">Amount per approved status task</div>
@@ -838,7 +856,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">🛍️</span><span class="money-tag">UGX 2,500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=product%20advertising%20photography" target="_blank" rel="noopener noreferrer" aria-label="View Product Advertising media examples"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=82" alt="Product Advertising — realistic product advertising photography photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Product Advertising media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=82" alt="Product Advertising — realistic product advertising photography photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Product Advertising</h3>
             <p>Help promote selected products using the campaign images, descriptions and sharing instructions provided for each task.</p>
             <div class="activity-meta">Amount per approved promotion</div>
@@ -846,7 +864,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">🧠</span><span class="money-tag">UGX 2,500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=daily%20trivia%20quiz" target="_blank" rel="noopener noreferrer" aria-label="View Daily Trivia media examples"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82" alt="Daily Trivia — realistic daily trivia quiz photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Daily Trivia media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82" alt="Daily Trivia — realistic daily trivia quiz photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Daily Trivia</h3>
             <p>Answer a short set of general-knowledge questions. Follow the challenge rules shown for that round and submit your answers.</p>
             <div class="activity-meta">Amount per qualifying completion</div>
@@ -854,7 +872,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">➗</span><span class="money-tag">UGX 2,500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=math%20challenge" target="_blank" rel="noopener noreferrer" aria-label="View Quick Math Challenge media examples"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=82" alt="Quick Math Challenge — realistic math challenge photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Quick Math Challenge media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=82" alt="Quick Math Challenge — realistic math challenge photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Quick Math Challenge</h3>
             <p>Solve a short series of arithmetic questions and submit your answers for an accuracy check.</p>
             <div class="activity-meta">Amount per qualifying completion</div>
@@ -862,7 +880,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">🎨</span><span class="money-tag">UGX 2,500</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=colour%20recognition%20challenge" target="_blank" rel="noopener noreferrer" aria-label="View Colour Recognition Challenge media examples"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=82" alt="Colour Recognition Challenge — realistic colour recognition challenge photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View Colour Recognition Challenge media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=82" alt="Colour Recognition Challenge — realistic colour recognition challenge photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>Colour Recognition Challenge</h3>
             <p>Test your observation skills by identifying colours, matching patterns and completing quick visual rounds.</p>
             <div class="activity-meta">Amount per qualifying completion</div>
@@ -870,7 +888,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
           </article>
           <article class="activity-card">
             <div class="activity-top"><span class="activity-icon">✨</span><span class="money-tag">Explore</span></div>
-            <a class="activity-media" href="https://www.youtube.com/results?search_query=digital%20work%20opportunities" target="_blank" rel="noopener noreferrer" aria-label="View More opportunities media examples"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=82" alt="More opportunities — realistic digital work opportunities photo" loading="lazy" decoding="async"><span class="media-label">PHOTO</span></a>
+            <button type="button" class="activity-media" aria-label="View More opportunities media examples" data-preview="photo"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=82" alt="More opportunities — realistic digital work opportunities photo" loading="lazy" decoding="async"><span class="media-label">▶ PREVIEW • 5 SECONDS</span></button>
             <h3>More opportunities</h3>
             <p>Check your member area for campaign updates, new task instructions and activities that may become available.</p>
             <div class="activity-meta">Availability may change</div>
@@ -1098,7 +1116,59 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
       }, 1200);
     }
 
-    const menuToggle = document.getElementById("menuToggle");
+
+    // In-platform 5-second previews; no activity media opens an external browser.
+    (() => {
+      const modal = document.getElementById("previewModal");
+      const stage = document.getElementById("previewStage");
+      const title = document.getElementById("previewTitle");
+      const description = document.getElementById("previewDescription");
+      const countdown = document.getElementById("previewCountdown");
+      const lock = document.getElementById("previewLock");
+      let timer = null, remaining = 5, activeVideo = null;
+      const close = () => {
+        clearInterval(timer);
+        if (activeVideo) { activeVideo.pause(); activeVideo.removeAttribute("src"); activeVideo.load(); }
+        activeVideo = null; stage.replaceChildren(); lock.hidden = true;
+        modal.setAttribute("aria-hidden","true"); document.body.style.overflow = "";
+      };
+      document.querySelectorAll(".activity-media").forEach(trigger => {
+        trigger.addEventListener("click", () => {
+          close();
+          const card = trigger.closest(".activity-card");
+          const image = trigger.querySelector("img");
+          title.textContent = card?.querySelector("h3")?.textContent || "Activity preview";
+          description.textContent = "This is a limited 5-second preview. Activate your account to unlock all features.";
+          if (trigger.dataset.preview === "video") {
+            const video = document.createElement("video");
+            video.src = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+            video.autoplay = true; video.muted = true; video.playsInline = true; video.controls = false;
+            video.setAttribute("aria-label", "Five-second sample video preview");
+            stage.append(video); activeVideo = video;
+            video.play().catch(() => { description.textContent = "Video preview could not autoplay. Tap the preview to play."; video.controls = true; });
+          } else if (image) {
+            const previewImage = document.createElement("img");
+            previewImage.src = image.currentSrc || image.src; previewImage.alt = image.alt || "Activity preview";
+            stage.append(previewImage);
+          }
+          modal.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden";
+          remaining = 5; countdown.textContent = "Preview: 5 seconds";
+          timer = setInterval(() => {
+            remaining -= 1;
+            if (remaining > 0) countdown.textContent = "Preview: " + remaining + " seconds";
+            else {
+              clearInterval(timer);
+              if (activeVideo) activeVideo.pause();
+              countdown.textContent = "Preview ended";
+              lock.hidden = false;
+            }
+          },1000);
+        });
+      });
+      modal.querySelectorAll("[data-preview-close]").forEach(el => el.addEventListener("click",close));
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.getAttribute("aria-hidden") === "false") close(); });
+    })();
+\n    const menuToggle = document.getElementById("menuToggle");
     const siteMenu = document.getElementById("siteMenu");
     menuToggle.addEventListener("click", () => {
       const isOpen = siteMenu.classList.toggle("open");
