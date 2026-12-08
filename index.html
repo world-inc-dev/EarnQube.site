@@ -930,7 +930,57 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
       </div>
     </section>
 
-    <section class="section how-section" id="how-it-works">
+    
+<section class="section" id="language-chat">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">Friendly international exchange</div>
+      <h2>Meet people around the world</h2>
+      <p>Choose a sample profile to try a short, friendly language-practice conversation. These are demo profiles, not live members.</p>
+    </div>
+    <div class="eq-chat-grid">
+      <button class="eq-person" type="button" data-chat-person="Mia"><span class="eq-avatar eq-a1">M</span><span><strong>Mia Carter</strong><small>🇨🇦 Canada · English</small><em>Sample profile</em></span><b>Chat →</b></button>
+      <button class="eq-person" type="button" data-chat-person="Lucas"><span class="eq-avatar eq-a2">L</span><span><strong>Lucas Meyer</strong><small>🇩🇪 Germany · German / English</small><em>Sample profile</em></span><b>Chat →</b></button>
+      <button class="eq-person" type="button" data-chat-person="Amara"><span class="eq-avatar eq-a3">A</span><span><strong>Amara Okafor</strong><small>🇳🇬 Nigeria · English</small><em>Sample profile</em></span><b>Chat →</b></button>
+      <button class="eq-person" type="button" data-chat-person="Sofia"><span class="eq-avatar eq-a4">S</span><span><strong>Sofia Rossi</strong><small>🇮🇹 Italy · Italian / English</small><em>Sample profile</em></span><b>Chat →</b></button>
+      <button class="eq-person" type="button" data-chat-person="Daniel"><span class="eq-avatar eq-a5">D</span><span><strong>Daniel Kim</strong><small>🇰🇷 South Korea · Korean / English</small><em>Sample profile</em></span><b>Chat →</b></button>
+      <button class="eq-person" type="button" data-chat-person="Aisha"><span class="eq-avatar eq-a6">A</span><span><strong>Aisha Hassan</strong><small>🇰🇪 Kenya · Swahili / English</small><em>Sample profile</em></span><b>Chat →</b></button>
+    </div>
+    <p class="eq-chat-note">Demo only: messages are simulated in this browser and are not delivered to real people. Do not share your phone number, address, passwords or other private information.</p>
+  </div>
+</section>
+<div class="eq-chat-modal" id="eqChatModal" aria-hidden="true">
+  <div class="eq-chat-shade" data-eq-close></div>
+  <section class="eq-chat-window" role="dialog" aria-modal="true" aria-labelledby="eqChatTitle">
+    <header class="eq-chat-head"><div class="eq-chat-person"><span class="eq-avatar" id="eqChatAvatar">M</span><div><strong id="eqChatTitle">Mia Carter</strong><small>Sample language-practice chat</small></div></div><button class="eq-chat-x" type="button" aria-label="Close chat" data-eq-close>×</button></header>
+    <div class="eq-chat-safety">Be respectful. Keep personal contact details private.</div>
+    <div class="eq-chat-messages" id="eqChatMessages" aria-live="polite"><div class="eq-bubble eq-them">Hello! What language are you practising today?</div></div>
+    <div class="eq-chat-count" id="eqChatCount">0 of 3 messages sent</div>
+    <form class="eq-chat-compose" id="eqChatForm"><input id="eqChatInput" maxlength="240" autocomplete="off" placeholder="Write a friendly message…" aria-label="Your message" required><button type="submit">Send</button></form>
+    <div class="eq-chat-gate" id="eqChatGate" hidden><div class="eq-gate-icon">✦</div><h3>That’s the end of this demo chat</h3><p>Create an account to explore the EarnQube member area. Full chat access is not available in this demo.</p><a class="eq-create" href="https://lofthela.com/user/register.php?ref=Payee">Create an account</a><a class="eq-login" href="https://lofthela.com/user/login.php">Already registered? Sign in</a></div>
+    <footer class="eq-chat-foot"><span>Demo conversation · no real users</span><button type="button" data-eq-close>Close chat</button></footer>
+  </section>
+</div>
+<style>
+.eq-chat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.eq-person{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 10px 28px rgba(74,61,159,.07);text-align:left;color:#17172d;cursor:pointer;transition:transform .2s,border-color .2s}
+.eq-person:hover{transform:translateY(-3px);border-color:#8e80ee}.eq-person>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}.eq-person strong{font-size:13px}.eq-person small{font-size:10px;color:#62627c}.eq-person em{font-size:9px;color:#7566b8;font-style:normal}.eq-person>b{font-size:10px;color:#5744db;white-space:nowrap}
+.eq-avatar{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:50%;font-weight:900;color:#332d72;background:linear-gradient(135deg,#e2eaff,#fce3f3)}
+.eq-a2{background:linear-gradient(135deg,#d8f4eb,#e4e9ff)}.eq-a3{background:linear-gradient(135deg,#ffe6d9,#f4e1ff)}.eq-a4{background:linear-gradient(135deg,#fff0c9,#fce2ec)}.eq-a5{background:linear-gradient(135deg,#dceeff,#e6e0ff)}.eq-a6{background:linear-gradient(135deg,#dff5dc,#fff0d7)}
+.eq-chat-note{max-width:760px;margin:18px auto 0;color:#62627c;font-size:11px;text-align:center}
+.eq-chat-modal[aria-hidden=true]{display:none}.eq-chat-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:14px}.eq-chat-shade{position:absolute;inset:0;background:rgba(12,13,28,.68);backdrop-filter:blur(7px)}
+.eq-chat-window{position:relative;z-index:1;width:min(100%,480px);max-height:min(720px,92vh);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:22px;background:#fff;color:#17172d;box-shadow:0 24px 90px rgba(0,0,0,.3)}
+.eq-chat-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #eceaf5}.eq-chat-person{display:flex;align-items:center;gap:11px}.eq-chat-person>div{display:grid;gap:2px}.eq-chat-person strong{font-size:14px}.eq-chat-person small{font-size:10px;color:#777790}.eq-chat-x{width:34px;height:34px;border:0;border-radius:50%;background:#f0edff;color:#5744db;font-size:23px;cursor:pointer}
+.eq-chat-safety{padding:9px 15px;background:#f7f5ff;color:#625a92;font-size:10px;text-align:center}.eq-chat-messages{min-height:190px;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:18px;background:linear-gradient(145deg,#fbfaff,#fff8fc)}
+.eq-bubble{max-width:82%;padding:11px 13px;border-radius:15px;font-size:12px;line-height:1.55;overflow-wrap:anywhere}.eq-them{align-self:flex-start;background:#eeecfa;color:#282344;border-bottom-left-radius:4px}.eq-you{align-self:flex-end;background:#5744db;color:white;border-bottom-right-radius:4px}
+.eq-chat-count{padding:7px 16px;color:#777790;font-size:10px}.eq-chat-compose{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid #eeedf5}.eq-chat-compose input{min-width:0;flex:1;border:1px solid #dedbed;border-radius:12px;padding:11px;font:inherit;font-size:12px;color:#17172d}.eq-chat-compose button,.eq-create{border:0;border-radius:11px;padding:0 17px;background:#5744db;color:white;font-weight:800;font-size:12px;cursor:pointer}.eq-chat-compose:has(input:disabled){display:none}.eq-chat-gate{padding:24px;text-align:center;background:linear-gradient(135deg,#f0edff,#fff0fa)}.eq-chat-gate[hidden]{display:none}.eq-gate-icon{font-size:24px;color:#5744db}.eq-chat-gate h3{margin:5px 0;font-size:19px}.eq-chat-gate p{margin:0 auto 15px;max-width:340px;color:#62627c;font-size:12px}.eq-create{display:inline-flex;min-height:42px;align-items:center;justify-content:center;text-decoration:none}.eq-login{display:block;margin-top:11px;color:#5744db;font-size:11px;font-weight:800}.eq-chat-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;border-top:1px solid #eeedf5;color:#85839a;font-size:9px}.eq-chat-foot button{border:0;background:transparent;color:#5744db;font-weight:800;cursor:pointer}
+@media(max-width:760px){.eq-chat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.eq-chat-grid{grid-template-columns:1fr}.eq-chat-window{max-height:94vh}.eq-chat-messages{min-height:160px}}
+</style>
+<script>
+(()=>{const modal=document.getElementById("eqChatModal"),form=document.getElementById("eqChatForm"),input=document.getElementById("eqChatInput"),messages=document.getElementById("eqChatMessages"),count=document.getElementById("eqChatCount"),gate=document.getElementById("eqChatGate"),title=document.getElementById("eqChatTitle"),avatar=document.getElementById("eqChatAvatar");if(!modal||!form)return;const replies=["Nice! What do you enjoy learning about?","That sounds interesting. What is a favourite place in your country?","Thanks for sharing. Keep practising and have a great day!"];let sent=0;const close=()=>{modal.setAttribute("aria-hidden","true");document.body.style.overflow=""};document.querySelectorAll("[data-chat-person]").forEach(card=>card.addEventListener("click",()=>{const name=card.dataset.chatPerson;const person=card.querySelector("strong").textContent;sent=0;title.textContent=person;avatar.textContent=name.charAt(0);messages.replaceChildren();const hello=document.createElement("div");hello.className="eq-bubble eq-them";hello.textContent="Hello! What language are you practising today?";messages.append(hello);count.textContent="0 of 3 messages sent";input.disabled=false;input.value="";form.hidden=false;gate.hidden=true;modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";input.focus()}));form.addEventListener("submit",e=>{e.preventDefault();const value=input.value.trim();if(!value||sent>=3)return;const mine=document.createElement("div");mine.className="eq-bubble eq-you";mine.textContent=value;messages.append(mine);input.value="";sent++;count.textContent=sent+" of 3 messages sent";const reply=document.createElement("div");reply.className="eq-bubble eq-them";reply.textContent=replies[sent-1];messages.append(reply);messages.scrollTop=messages.scrollHeight;if(sent===3){input.disabled=true;form.hidden=true;gate.hidden=false;count.textContent="3 of 3 messages used"} });modal.querySelectorAll("[data-eq-close]").forEach(el=>el.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.getAttribute("aria-hidden")==="false")close()})})();
+</script>
+
+<section class="section how-section" id="how-it-works">
       <div class="wrap">
         <div class="section-head">
           <div class="section-kicker">A simple process</div>
