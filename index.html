@@ -1084,6 +1084,93 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
   </aside>
 
   <script>
+  (() => {
+    const popup = document.getElementById("activitySpotlight");
+    if (!popup) return;
+    const icon = document.getElementById("spotlightIcon");
+    const title = document.getElementById("spotlightTitle");
+    const subtitle = document.getElementById("spotlightSubtitle");
+    const amount = document.getElementById("spotlightAmount");
+    const items = [
+      {icon:"💸",title:"Bridan · 🇺🇬 Uganda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:200000,prefix:""},
+      {icon:"💸",title:"Mia · 🇨🇦 Canada · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:85000,prefix:""},
+      {icon:"💸",title:"Lucas · 🇩🇪 Germany · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:320000,prefix:""},
+      {icon:"▶️",title:"Amara · 🇳🇬 Nigeria · YouTube task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:5000,prefix:"+"},
+      {icon:"🎵",title:"Sofia · 🇮🇹 Italy · TikTok task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:7500,prefix:"+"},
+      {icon:"💸",title:"Daniel · 🇰🇷 South Korea · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:145000,prefix:""},
+      {icon:"📲",title:"Aisha · 🇰🇪 Kenya · WhatsApp promotion",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:3500,prefix:"+"},
+      {icon:"💸",title:"Noah · 🇺🇸 United States · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:210000,prefix:""},
+      {icon:"🧠",title:"Elena · 🇪🇸 Spain · Daily Trivia",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:2500,prefix:"+"},
+      {icon:"💸",title:"Oliver · 🇬🇧 United Kingdom · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:95000,prefix:""},
+      {icon:"🎬",title:"Priya · 🇮🇳 India · video task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:6000,prefix:"+"},
+      {icon:"💸",title:"Mateo · 🇧🇷 Brazil · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:175000,prefix:""},
+      {icon:"📸",title:"Chloe · 🇫🇷 France · social campaign",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:4000,prefix:"+"},
+      {icon:"💸",title:"Liam · 🇦🇺 Australia · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:260000,prefix:""},
+      {icon:"💬",title:"Fatima · 🇦🇪 UAE · chat activity",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:10000,prefix:"+"},
+      {icon:"🎮",title:"Kevin · 🇺🇬 Uganda · gaming challenge",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:8000,prefix:"+"},
+      {icon:"💸",title:"Grace · 🇬🇭 Ghana · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:125000,prefix:""},
+      {icon:"▶️",title:"Peter · 🇿🇦 South Africa · YouTube task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:5000,prefix:"+"},
+      {icon:"💸",title:"Zara · 🇷🇼 Rwanda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:65000,prefix:""},
+      {icon:"🎵",title:"Ethan · 🇨🇦 Canada · TikTok task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:7500,prefix:"+"},
+      {icon:"💸",title:"Nia · 🇹🇿 Tanzania · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:110000,prefix:""},
+      {icon:"📝",title:"Hassan · 🇸🇦 Saudi Arabia · writing task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:9000,prefix:"+"},
+      {icon:"💸",title:"Lena · 🇳🇱 Netherlands · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:230000,prefix:""},
+      {icon:"📲",title:"Mary · 🇺🇬 Uganda · WhatsApp promotion",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:3500,prefix:"+"},
+      {icon:"💸",title:"David · 🇳🇬 Nigeria · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:180000,prefix:""},
+      {icon:"🧩",title:"Isabella · 🇵🇹 Portugal · skill challenge",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:4500,prefix:"+"},
+      {icon:"💸",title:"Samuel · 🇰🇪 Kenya · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:72000,prefix:""},
+      {icon:"🎬",title:"Yuki · 🇯🇵 Japan · video task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:6000,prefix:"+"},
+      {icon:"💸",title:"Emma · 🇮🇪 Ireland · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:305000,prefix:""},
+      {icon:"📸",title:"Theo · 🇧🇪 Belgium · social campaign",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:4000,prefix:"+"},
+      {icon:"💸",title:"Ruth · 🇿🇲 Zambia · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:98000,prefix:""},
+      {icon:"🎮",title:"Alex · 🇺🇬 Uganda · gaming challenge",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:8000,prefix:"+"},
+      {icon:"💸",title:"Mariam · 🇪🇬 Egypt · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:155000,prefix:""},
+      {icon:"▶️",title:"Leo · 🇲🇽 Mexico · YouTube task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:5000,prefix:"+"},
+      {icon:"💸",title:"Ava · 🇳🇿 New Zealand · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:275000,prefix:""},
+      {icon:"💬",title:"Omar · 🇲🇦 Morocco · chat activity",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:10000,prefix:"+"},
+      {icon:"💸",title:"Faith · 🇺🇬 Uganda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:200000,prefix:""},
+      {icon:"🎵",title:"Mila · 🇸🇪 Sweden · TikTok task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:7500,prefix:"+"},
+      {icon:"💸",title:"Joseph · 🇲🇼 Malawi · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:58000,prefix:""},
+      {icon:"🧠",title:"Sara · 🇨🇭 Switzerland · Daily Trivia",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:2500,prefix:"+"},
+      {icon:"💸",title:"Ben · 🇬🇧 United Kingdom · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:190000,prefix:""},
+      {icon:"📲",title:"Esther · 🇺🇬 Uganda · WhatsApp promotion",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:3500,prefix:"+"},
+      {icon:"💸",title:"Victor · 🇨🇲 Cameroon · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:135000,prefix:""},
+      {icon:"🎬",title:"Hana · 🇰🇷 South Korea · video task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:6000,prefix:"+"},
+      {icon:"💸",title:"Michael · 🇺🇬 Uganda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:420000,prefix:""},
+      {icon:"📝",title:"Ana · 🇨🇱 Chile · writing task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:9000,prefix:"+"},
+      {icon:"💸",title:"James · 🇬🇭 Ghana · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:88000,prefix:""},
+      {icon:"📸",title:"Luca · 🇮🇹 Italy · social campaign",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:4000,prefix:"+"},
+      {icon:"💸",title:"Rebecca · 🇺🇬 Uganda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:250000,prefix:""},
+      {icon:"🎮",title:"Adam · 🇵🇱 Poland · gaming challenge",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:8000,prefix:"+"}
+    ];
+    if (!icon || !title || !subtitle || !amount || !items.length) return;
+    let index = 0;
+    const show = () => {
+      const item = items[index];
+      icon.textContent = item.icon || "•";
+      title.textContent = item.title || "EarnQube activity";
+      subtitle.textContent = item.subtitle || "DEMO ACTIVITY · illustrative notification";
+      amount.textContent = item.amountUGX != null
+        ? (item.prefix || "") + " UGX " + Number(item.amountUGX).toLocaleString("en-UG")
+        : (item.amountText || "");
+      popup.style.setProperty("display", "grid", "important");
+      popup.style.setProperty("visibility", "visible", "important");
+      popup.style.setProperty("opacity", "1", "important");
+      popup.style.setProperty("transform", "translateY(0)", "important");
+      popup.classList.add("is-visible");
+      index = (index + 1) % items.length;
+    };
+    window.setTimeout(() => {
+      show();
+      window.setInterval(() => {
+        popup.style.setProperty("opacity", "0", "important");
+        window.setTimeout(show, 500);
+      }, 6500);
+    }, 1200);
+  })();
+  </script>
+
+  <script>
 
 
     // Detect the visitor's country and show UGX-based activity amounts in their local currency.
@@ -1151,84 +1238,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
     const localCurrencyReady = setupLocalCurrency();
 
     // Illustrative activity examples only. Replace with verified, consented platform events for genuine live notifications.
-    const spotlightItems = [
-      {icon:"💸",title:"Bridan · 🇺🇬 Uganda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:200000,prefix:""},
-      {icon:"💸",title:"Mia · 🇨🇦 Canada · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:85000,prefix:""},
-      {icon:"💸",title:"Lucas · 🇩🇪 Germany · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:320000,prefix:""},
-      {icon:"▶️",title:"Amara · 🇳🇬 Nigeria · YouTube task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:5000,prefix:"+"},
-      {icon:"🎵",title:"Sofia · 🇮🇹 Italy · TikTok task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:7500,prefix:"+"},
-      {icon:"💸",title:"Daniel · 🇰🇷 South Korea · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:145000,prefix:""},
-      {icon:"📲",title:"Aisha · 🇰🇪 Kenya · WhatsApp promotion",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:3500,prefix:"+"},
-      {icon:"💸",title:"Noah · 🇺🇸 United States · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:210000,prefix:""},
-      {icon:"🧠",title:"Elena · 🇪🇸 Spain · Daily Trivia",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:2500,prefix:"+"},
-      {icon:"💸",title:"Oliver · 🇬🇧 United Kingdom · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:95000,prefix:""},
-      {icon:"🎬",title:"Priya · 🇮🇳 India · video task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:6000,prefix:"+"},
-      {icon:"💸",title:"Mateo · 🇧🇷 Brazil · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:175000,prefix:""},
-      {icon:"📸",title:"Chloe · 🇫🇷 France · social campaign",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:4000,prefix:"+"},
-      {icon:"💸",title:"Liam · 🇦🇺 Australia · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:260000,prefix:""},
-      {icon:"💬",title:"Fatima · 🇦🇪 UAE · chat activity",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:10000,prefix:"+"},
-      {icon:"🎮",title:"Kevin · 🇺🇬 Uganda · gaming challenge",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:8000,prefix:"+"},
-      {icon:"💸",title:"Grace · 🇬🇭 Ghana · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:125000,prefix:""},
-      {icon:"▶️",title:"Peter · 🇿🇦 South Africa · YouTube task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:5000,prefix:"+"},
-      {icon:"💸",title:"Zara · 🇷🇼 Rwanda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:65000,prefix:""},
-      {icon:"🎵",title:"Ethan · 🇨🇦 Canada · TikTok task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:7500,prefix:"+"},
-      {icon:"💸",title:"Nia · 🇹🇿 Tanzania · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:110000,prefix:""},
-      {icon:"📝",title:"Hassan · 🇸🇦 Saudi Arabia · writing task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:9000,prefix:"+"},
-      {icon:"💸",title:"Lena · 🇳🇱 Netherlands · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:230000,prefix:""},
-      {icon:"📲",title:"Mary · 🇺🇬 Uganda · WhatsApp promotion",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:3500,prefix:"+"},
-      {icon:"💸",title:"David · 🇳🇬 Nigeria · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:180000,prefix:""},
-      {icon:"🧩",title:"Isabella · 🇵🇹 Portugal · skill challenge",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:4500,prefix:"+"},
-      {icon:"💸",title:"Samuel · 🇰🇪 Kenya · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:72000,prefix:""},
-      {icon:"🎬",title:"Yuki · 🇯🇵 Japan · video task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:6000,prefix:"+"},
-      {icon:"💸",title:"Emma · 🇮🇪 Ireland · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:305000,prefix:""},
-      {icon:"📸",title:"Theo · 🇧🇪 Belgium · social campaign",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:4000,prefix:"+"},
-      {icon:"💸",title:"Ruth · 🇿🇲 Zambia · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:98000,prefix:""},
-      {icon:"🎮",title:"Alex · 🇺🇬 Uganda · gaming challenge",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:8000,prefix:"+"},
-      {icon:"💸",title:"Mariam · 🇪🇬 Egypt · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:155000,prefix:""},
-      {icon:"▶️",title:"Leo · 🇲🇽 Mexico · YouTube task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:5000,prefix:"+"},
-      {icon:"💸",title:"Ava · 🇳🇿 New Zealand · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:275000,prefix:""},
-      {icon:"💬",title:"Omar · 🇲🇦 Morocco · chat activity",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:10000,prefix:"+"},
-      {icon:"💸",title:"Faith · 🇺🇬 Uganda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:200000,prefix:""},
-      {icon:"🎵",title:"Mila · 🇸🇪 Sweden · TikTok task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:7500,prefix:"+"},
-      {icon:"💸",title:"Joseph · 🇲🇼 Malawi · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:58000,prefix:""},
-      {icon:"🧠",title:"Sara · 🇨🇭 Switzerland · Daily Trivia",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:2500,prefix:"+"},
-      {icon:"💸",title:"Ben · 🇬🇧 United Kingdom · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:190000,prefix:""},
-      {icon:"📲",title:"Esther · 🇺🇬 Uganda · WhatsApp promotion",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:3500,prefix:"+"},
-      {icon:"💸",title:"Victor · 🇨🇲 Cameroon · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:135000,prefix:""},
-      {icon:"🎬",title:"Hana · 🇰🇷 South Korea · video task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:6000,prefix:"+"},
-      {icon:"💸",title:"Michael · 🇺🇬 Uganda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:420000,prefix:""},
-      {icon:"📝",title:"Ana · 🇨🇱 Chile · writing task",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:9000,prefix:"+"},
-      {icon:"💸",title:"James · 🇬🇭 Ghana · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:88000,prefix:""},
-      {icon:"📸",title:"Luca · 🇮🇹 Italy · social campaign",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:4000,prefix:"+"},
-      {icon:"💸",title:"Rebecca · 🇺🇬 Uganda · withdrawal",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:250000,prefix:""},
-      {icon:"🎮",title:"Adam · 🇵🇱 Poland · gaming challenge",subtitle:"DEMO ACTIVITY · illustrative notification",amountUGX:8000,prefix:"+"}
-    ];
-    const spotlight = document.getElementById("activitySpotlight");
-    const spotlightIcon = document.getElementById("spotlightIcon");
-    const spotlightTitle = document.getElementById("spotlightTitle");
-    const spotlightSubtitle = document.getElementById("spotlightSubtitle");
-    const spotlightAmount = document.getElementById("spotlightAmount");
-    if (spotlight) {
-      let spotlightIndex = 0;
-      const showSpotlight = () => {
-        const item = spotlightItems[spotlightIndex];
-        spotlightIcon.textContent = item.icon;
-        spotlightTitle.textContent = item.title;
-        spotlightSubtitle.textContent = item.subtitle;
-        spotlightAmount.textContent = item.amountUGX != null ? `${item.prefix || ""} ${formatLocalMoney(item.amountUGX)}`.trim() : (item.amountText || "");
-        spotlight.classList.add("is-visible");
-        spotlightIndex = (spotlightIndex + 1) % spotlightItems.length;
-      };
-      // Start demo popups independently of location/currency lookups so a slow
-      // third-party request or reduced-motion preference cannot hide notifications.
-      window.setTimeout(() => {
-        showSpotlight();
-        window.setInterval(() => {
-          spotlight.classList.remove("is-visible");
-          window.setTimeout(showSpotlight, 450);
-        }, 6500);
-      }, 1200);
-    }
+
 
 
     // In-platform 5-second previews; no activity media opens an external browser.
