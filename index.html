@@ -1219,7 +1219,7 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
     const spotlightTitle = document.getElementById("spotlightTitle");
     const spotlightSubtitle = document.getElementById("spotlightSubtitle");
     const spotlightAmount = document.getElementById("spotlightAmount");
-    if (spotlight && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (spotlight) {
       let spotlightIndex = 0;
       const showSpotlight = () => {
         const item = spotlightItems[spotlightIndex];
@@ -1230,8 +1230,9 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
         spotlight.classList.add("is-visible");
         spotlightIndex = (spotlightIndex + 1) % spotlightItems.length;
       };
-      window.setTimeout(async () => {
-        await localCurrencyReady;
+      // Start demo popups independently of location/currency lookups so a slow
+      // third-party request or reduced-motion preference cannot hide notifications.
+      window.setTimeout(() => {
         showSpotlight();
         window.setInterval(() => {
           spotlight.classList.remove("is-visible");
