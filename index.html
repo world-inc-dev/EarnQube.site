@@ -469,22 +469,24 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
   position:fixed;left:22px;bottom:22px;z-index:55;
   width:min(350px,calc(100vw - 44px));padding:15px 17px;
   display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;
-  border:1px solid rgba(255,255,255,.96);border-radius:22px;
-  color:#171923;background:rgba(255,255,255,.96);
-  box-shadow:0 16px 42px rgba(47,55,75,.17);
+  border:1px solid #86efac;border-radius:22px;
+  color:#14532d;background:linear-gradient(135deg,#dcfce7 0%,#bbf7d0 100%);
+  box-shadow:0 16px 42px rgba(22,101,52,.22);
   opacity:0;transform:translateY(14px);pointer-events:none;
   transition:opacity .35s ease,transform .35s ease;
   backdrop-filter:blur(16px)
 }
 .activity-spotlight.is-visible{opacity:1;transform:translateY(0)}
-.spotlight-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#efedff;font-size:20px}
+.spotlight-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#86efac;color:#14532d;font-size:20px}
 .spotlight-copy{min-width:0}
-.spotlight-label{display:block;margin-bottom:2px;color:#6654db;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
-.spotlight-title{display:block;overflow:hidden;color:#25283a;font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
-.spotlight-subtitle{display:block;color:#737b89;font-size:10px}
-.spotlight-amount{color:#5744db;font-size:11px;font-weight:900;white-space:nowrap}
+.spotlight-label{display:flex;align-items:center;gap:6px;margin-bottom:3px;color:#15803d;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.spotlight-label::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.16);animation:activityLivePulse 1.6s ease-in-out infinite}
+@keyframes activityLivePulse{0%,100%{box-shadow:0 0 0 3px rgba(22,163,74,.16)}50%{box-shadow:0 0 0 6px rgba(22,163,74,.08)}}
+.spotlight-title{display:block;overflow:hidden;color:#14532d;font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.spotlight-subtitle{display:block;color:#166534;font-size:10px}
+.spotlight-amount{color:#166534;font-size:11px;font-weight:900;white-space:nowrap}
 @media(max-width:700px){.activity-spotlight{left:12px;bottom:84px;width:min(340px,calc(100vw - 24px));padding:12px 13px;gap:9px}}
-@media(prefers-reduced-motion:reduce){.activity-spotlight{transition:none}}
+@media(prefers-reduced-motion:reduce){.activity-spotlight{transition:none}.spotlight-label::before{animation:none}}
 
   
     /* Refined typography palette: deep slate text with a restrained indigo accent */
