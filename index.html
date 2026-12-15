@@ -25,13 +25,65 @@ footer{padding:25px 0 18px;background:#07030c;border-top:1px solid #55277966}.fo
 .whatsapp{position:fixed;left:16px;bottom:18px;z-index:35;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#20c96a;color:#fff;border:4px solid #0c2919;box-shadow:0 0 0 3px #25dc7655,0 0 25px #22d46c77;font-size:27px}.modal{display:none;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.shade{position:absolute;inset:0;background:#030108df;backdrop-filter:blur(6px)}.dialog{position:relative;width:min(410px,100%);background:#170c25;border:1px solid #9a45db;border-radius:18px;padding:15px;box-shadow:0 20px 70px #000}.dialog-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid #ffffff1c;padding-bottom:12px}.dialog-avatar{width:42px;height:42px;border-radius:50%;background:#6426a0;display:grid;place-items:center;font-size:21px}.dialog-head div{flex:1}.dialog-head strong{font-size:12px}.dialog-head small{display:block;color:#b8a9c8;font-size:9px}.dialog-head button{border:0;background:none;color:white;font-size:24px}.thread{height:170px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:13px 0}.bubble{max-width:85%;padding:9px 11px;border-radius:12px;font-size:10px}.incoming{background:#2a193b;align-self:flex-start}.outgoing{background:#8b2bd4;align-self:flex-end}.compose{display:flex;gap:7px}.compose input{flex:1;min-width:0;border:1px solid #623c7e;background:#0c0613;color:#fff;border-radius:9px;padding:11px}.compose button{border:0;border-radius:9px;background:#9d35e9;color:white;font-weight:800;padding:0 14px}.dialog-note{text-align:center;color:#9888a8;font-size:8px;padding-top:10px}
 @media(max-width:720px){.wrap{width:calc(100% - 26px)}.navlinks{display:none;position:absolute;top:69px;left:0;right:0;padding:14px 20px;background:#0c0614;border-bottom:1px solid #613484;flex-direction:column;gap:0}.navlinks.open{display:flex}.navlinks a{padding:10px 0}.menu{display:block}.navright .outline{display:none}.navright .btn{min-height:38px;padding:0 12px;font-size:10px}.hero{padding-top:32px}.trusted{margin:18px 0 53px;font-size:20px}.hero-buttons .btn{padding:0 8px;font-size:11px}.chat-head{padding:13px}.chat-title h2{font-size:18px}.chat-title p{font-size:9px}.chat-emoji{width:42px;height:42px}.profile-row{gap:3px}.flag-ring{width:43px;height:43px;font-size:21px}.profile{font-size:8px}.chat-body{padding:11px}.stream-head{padding:13px}.stream-head h3{font-size:16px}.stream-icon{width:43px;height:43px;flex-basis:43px}.stream-inner{padding:12px}.stream-bottom .btn{padding:0 11px;font-size:9px}.quote-grid,.how-grid{grid-template-columns:1fr}.country-grid{grid-template-columns:repeat(2,1fr)}.foot-top,.foot-bottom{flex-direction:column}.whatsapp{left:12px;bottom:14px;width:51px;height:51px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Reference-matched PemiVult-style first screen */
+.hero{padding:25px 0 18px;text-align:center}
+.live-badge{padding:8px 16px;font-size:10px;letter-spacing:.35px}
+.trusted{margin:17px 0 43px;font-size:22px}
+.trusted span{color:#a43bff;letter-spacing:2px;font-size:29px}
+.hero-copy{color:#b8a9c8;font-size:11px;max-width:600px;margin:0 auto 17px;text-transform:none}
+.hero-buttons{max-width:100%;grid-template-columns:1fr 1fr;gap:8px;margin:0 auto 16px}
+.hero-buttons .btn{min-height:47px;font-size:11px}
+.joined{gap:9px;font-size:9px;margin-bottom:16px}
+.faces{padding-left:7px}
+.face{width:29px;height:29px;font-size:13px;margin-left:-7px}
+.chatbox{margin:12px auto 24px;border-radius:15px}
+.chat-head{padding:11px 13px;background:linear-gradient(105deg,#4912a4,#b00089)}
+.chat-emoji{width:38px;height:38px;border-radius:11px;font-size:20px}
+.chat-title h2{font-size:17px}
+.chat-title p{font-size:9px}
+.status{font-size:8px;padding:5px 8px}
+.chat-body{padding:10px}
+.chat-status{font-size:9px;padding-bottom:10px}
+.status-actions span{font-size:7px;padding:4px 7px}
+.profile-row{gap:4px;padding:5px 0 11px}
+.profile{font-size:8px;gap:4px}
+.flag-ring{width:42px;height:42px;font-size:21px;border-color:#9b36f4}
+.chat-feed{gap:7px;padding:10px 0}
+.feed-row{grid-template-columns:29px 1fr;gap:7px}
+.feed-avatar{width:28px;height:28px}
+.feed-name{font-size:9px}
+.feed-message{font-size:9px;padding:7px 9px}
+.chat-bottom{padding-top:9px}
+.chat-bottom small{font-size:8px}
+.chat-bottom .btn{min-height:34px;font-size:9px}
+@media(max-width:600px){.hero{padding-top:19px}.trusted{margin:14px 0 37px}.chat-head{padding:10px}.chat-body{padding:9px}.flag-ring{width:39px;height:39px}.profile-row{gap:2px}.chat-title h2{font-size:16px}.chat-title p{font-size:8px}.hero-buttons .btn{min-height:45px;padding:0 8px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home">Earn<span>Qube</span></a><nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#activities">Ways to Earn</a><a href="#community">Community</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><div class="navright"><a class="btn outline" href="https://lofthela.com/user/login.php">Login</a><a class="btn primary" href="https://lofthela.com/user/register.php?ref=Payee">Get Started</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></div></header>
 <main>
-<section class="hero" id="home"><div class="wrap"><div class="live-badge"><i class="orbit"></i> EARNQUBE · ONLINE ACTIVITIES</div><div class="trusted">WELCOME <span>✦✦✦</span></div><h1>Explore Online Activities<br><span>With EarnQube</span></h1><p class="hero-copy">Discover different online activities in one place. Choose the opportunities that interest you, review their requirements and check your member area for current availability.</p><div class="hero-buttons"><a class="btn primary" href="https://lofthela.com/user/register.php?ref=Payee">Get Started　→</a><a class="btn outline" href="#activities">Explore EarnQube</a></div><div class="joined"><div class="faces"><span class="face">E</span><span class="face">Q</span><span class="face">U</span><span class="face">B</span><span class="face">+</span></div><span>Explore activities from one member area</span></div>
-<section class="chatbox" aria-label="International community"><div class="chat-head"><div class="chat-title"><span class="chat-emoji">💬</span><div><div class="eyebrow">GLOBAL COMMUNITY</div><h2>Meet People Worldwide</h2><p>Discover international conversation opportunities.</p></div></div><span class="status">JOIN THE COMMUNITY</span></div><div class="chat-body"><div class="chat-status"><span><strong>Explore countries and connect after joining</strong></span><div class="status-actions"><span>GLOBAL</span><span>COMMUNITY</span></div></div><div class="profile-row"><a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇨🇦</span>Canada</a><a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇬🇧</span>UK</a><a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇩🇪</span>Germany</a><a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇺🇸</span>USA</a><a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇦🇺</span>Australia</a><a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇨🇭</span>Switzerland</a></div><div class="chat-feed"><div class="feed-row"><span class="feed-avatar">🌍</span><div class="feed-content"><div class="feed-name">International community</div><div class="feed-message">Explore conversations with people from different countries when community access is available in your member account.</div></div></div><div class="feed-row"><span class="feed-avatar">💬</span><div class="feed-content"><div class="feed-name">Your next conversation</div><div class="feed-message">Create an account to check the available community features and start connecting.</div></div></div></div><div class="chat-bottom"><small>Community access is available through your member account.</small><a class="btn primary" href="https://lofthela.com/user/register.php?ref=Payee">Join Community →</a></div></div></section>
+<section class="hero" id="home"><div class="wrap">
+<div class="live-badge"><i class="orbit"></i> EARNQUBE · GLOBAL COMMUNITY</div>
+<div class="trusted">TRUSTED <span>★★★</span></div>
+<p class="hero-copy">Welcome to EarnQube, your partner in online success.</p>
+<div class="hero-buttons"><a class="btn primary" href="https://lofthela.com/user/register.php?ref=Payee">Get Started　→</a><a class="btn outline" href="#activities">Explore EarnQube</a></div>
+<div class="joined"><div class="faces"><span class="face">🌍</span><span class="face">🇺🇬</span><span class="face">🇰🇪</span><span class="face">🇬🇧</span><span class="face">+</span></div><span>Explore opportunities across borders</span></div>
+<section class="chatbox" aria-label="International community">
+<div class="chat-head"><div class="chat-title"><span class="chat-emoji">☏</span><div><div class="eyebrow">LIVE GLOBAL CHAT</div><h2>Chat With Foreigners</h2><p>Connect, chat and earn from conversations.</p></div></div><span class="status">GLOBAL</span></div>
+<div class="chat-body">
+<div class="chat-status"><span><strong>🌐 Global community</strong> · Explore conversation partners</span><div class="status-actions"><span>LIVE NOW</span><span>POPULAR</span></div></div>
+<div class="profile-row">
+<a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇨🇦</span>Canada</a>
+<a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇬🇧</span>UK</a>
+<a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇩🇪</span>Germany</a>
+<a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇺🇸</span>USA</a>
+<a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇦🇺</span>Australia</a>
+<a class="profile" href="https://lofthela.com/user/register.php?ref=Payee"><span class="flag-ring">🇨🇭</span>Switzerland</a>
+</div>
+<div class="chat-feed"><div class="feed-row"><span class="feed-avatar">🌍</span><div class="feed-content"><div class="feed-name">EarnQube Global Community</div><div class="feed-message">Welcome! Explore international conversations and community access from your member account.</div></div></div></div>
+<div class="chat-bottom"><small>Sign in to check community availability.</small><a class="btn primary" href="https://lofthela.com/user/register.php?ref=Payee">Get Started →</a></div>
+</div></section>
 </div></section>
 <section class="section" id="activities"><div class="wrap"><div class="section-head"><div class="kicker">✦　INCOME STREAMS　✦</div><h2>10 Fun Ways to <span>Make Money</span></h2><p>Browse the activity categories and check the member area for availability, task rules and any approved rewards.</p></div><div class="streams">
 <article class="stream"><div class="stream-head"><div class="stream-name"><span class="stream-icon">▶</span><div><div class="stream-index">INCOME STREAM 01</div><h3>Watch Videos &amp; Explore</h3><p>Discover video-viewing activities.</p></div></div><span class="stream-live">VIDEO</span></div><div class="stream-inner"><div class="stream-info"><span>Available video activities</span><strong>Member area</strong></div><div class="stream-demo"><div class="demo-label">VIDEO ACTIVITY</div><div class="demo-title">Watch and follow the task instructions</div><p class="demo-copy">Review the required viewing time and completion conditions before starting.</p><div class="demo-line"><i></i></div></div><div class="stream-bottom"><span>Check current availability</span><a class="btn" href="https://lofthela.com/user/register.php?ref=Payee">Register Now →</a></div></div></article>
