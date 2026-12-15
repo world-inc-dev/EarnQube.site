@@ -1406,3 +1406,98 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 </style>
+
+
+
+<style id="earnqube-neon-purple-redesign">
+/* EarnQube visual refresh: dark violet/neon style based on the supplied reference.
+   All existing EarnQube content, links, prices, and interactions remain in place. */
+:root{
+  --bg:#080511!important;--bg-soft:#10091d!important;--panel:#130c22!important;
+  --panel-2:#1a1030!important;--line:rgba(171,91,255,.22)!important;
+  --gold:#a855f7!important;--gold-light:#c084fc!important;
+  --green:#9b4dff!important;--green-soft:rgba(168,85,247,.13)!important;
+  --white:#f8f3ff!important;--muted:#b8a9ca!important;--muted-2:#88799d!important;
+  --shadow:0 20px 60px rgba(0,0,0,.38)!important;
+}
+html{background:#080511!important;color-scheme:dark}
+body{
+ color:#f8f3ff!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(112,35,190,.22),transparent 34rem),
+  radial-gradient(ellipse at 0% 38%,rgba(75,25,135,.16),transparent 30rem),
+  linear-gradient(180deg,#080511 0%,#0b0615 55%,#080511 100%)!important;
+}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background-image:linear-gradient(rgba(183,130,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(183,130,255,.07) 1px,transparent 1px);background-size:42px 42px}
+.topbar{background:rgba(8,5,17,.91)!important;border-bottom:1px solid rgba(180,100,255,.18)!important;backdrop-filter:blur(22px)}
+.brand{color:#fff!important}.brand-mark{color:#fff!important;background:linear-gradient(140deg,#a855f7,#6524d8)!important;box-shadow:0 0 24px rgba(168,85,247,.38)!important}
+.brand span:last-child{color:#d9a8ff!important}
+.nav-links{color:#cbbbdc!important}.nav-links a:hover{color:#e4baff!important}
+.btn-gold,.hero-actions .btn-gold,.cta-actions .btn-gold{
+ color:#fff!important;background:linear-gradient(105deg,#7026df,#a52bff,#ed3fbb)!important;
+ box-shadow:0 8px 28px rgba(151,54,255,.35)!important;border:1px solid rgba(224,173,255,.28)!important
+}
+.btn-outline{color:#f6eaff!important;background:rgba(255,255,255,.035)!important;border-color:rgba(195,145,255,.3)!important}
+.btn-outline:hover{background:rgba(157,75,255,.12)!important;border-color:#c084fc!important}
+.hero{padding-top:65px!important}
+.eyebrow{color:#d7a5ff!important;background:rgba(137,55,220,.11)!important;border-color:rgba(183,110,255,.28)!important}
+.eyebrow-dot{background:#b65cff!important;box-shadow:0 0 14px #b65cff!important}
+h1,h2,h3{color:#fff!important}
+.gold-text,.section-kicker,.activity-link{color:#d49aff!important}
+.hero-copy{color:#c5b5d6!important}
+.hero-note{color:#9584a8!important}
+.earn-card{
+ background:linear-gradient(145deg,rgba(31,15,53,.98),rgba(13,8,24,.98))!important;
+ border-color:rgba(188,107,255,.32)!important;box-shadow:0 25px 75px rgba(0,0,0,.45),0 0 40px rgba(130,54,214,.12)!important
+}
+.status-pill,.money-tag{color:#e0b5ff!important;background:rgba(159,75,255,.16)!important;border:1px solid rgba(187,119,255,.18)}
+.money-total{color:#fff!important;text-shadow:0 0 26px rgba(182,95,255,.22)}
+.money-caption,.card-top{color:#a99ab9!important}
+.mini-row{background:rgba(255,255,255,.035)!important;border-color:rgba(186,131,255,.13)!important}
+.mini-icon{background:rgba(153,76,255,.17)!important}
+.mini-amount{color:#d8a5ff!important}
+.section{position:relative}
+.section-head p{color:#b9a9ca!important}
+.activity-card,.testimonial-card,.step,.faq-item{
+ color:#f8f3ff!important;background:linear-gradient(145deg,rgba(25,14,43,.97),rgba(14,9,25,.97))!important;
+ border:1px solid rgba(174,111,255,.19)!important;box-shadow:0 14px 36px rgba(0,0,0,.22)!important
+}
+.activity-card{overflow:hidden}
+.activity-card:before{content:"";position:absolute;top:0;left:12%;width:76%;height:1px;background:linear-gradient(90deg,transparent,rgba(220,169,255,.5),transparent)}
+.activity-card:hover{transform:translateY(-6px)!important;border-color:rgba(204,139,255,.55)!important;box-shadow:0 20px 48px rgba(0,0,0,.32),0 0 28px rgba(133,55,218,.13)!important}
+.activity-icon{background:rgba(155,77,255,.16)!important;border:1px solid rgba(192,132,252,.18)}
+.activity-card h3{color:#fff!important}
+.activity-card p,.activity-meta{color:#b9a9ca!important}
+.activity-meta{border-top-color:rgba(182,127,255,.14)!important}
+.activity-media{background:#1a1028!important;border-color:rgba(185,125,255,.2)!important}
+.media-label{background:rgba(15,8,25,.86)!important}
+.money-disclaimer,.notice{color:#b9a9ca!important;background:rgba(151,78,255,.07)!important;border-color:rgba(174,111,255,.2)!important}
+.testimonials-section,.how-section{background:linear-gradient(180deg,transparent,rgba(107,42,170,.08),transparent)!important}
+.testimonial-card>p,.step p,.faq-item p{color:#b9a9ca!important}
+.testimonial-person{border-top-color:rgba(182,127,255,.15)!important}
+.testimonial-person strong{color:#fff!important}.testimonial-person div span{color:#9f8eaf!important}
+.testimonial-avatar,.step-number,.notice-icon{color:#e0b5ff!important;background:rgba(155,77,255,.18)!important;border:1px solid rgba(192,132,252,.2)}
+.testimonial-stars{color:#d49aff!important}
+.faq-item{background:rgba(22,13,37,.9)!important}
+.faq-item h3{color:#fff!important}
+.cta-panel{background:radial-gradient(circle at 90% 10%,rgba(179,83,255,.2),transparent 34%),linear-gradient(130deg,#211037,#10091d)!important;border-color:rgba(188,107,255,.34)!important;box-shadow:0 20px 65px rgba(0,0,0,.32)!important}
+.cta-panel p{color:#b9a9ca!important}
+footer{background:rgba(3,2,8,.45)!important;border-top-color:rgba(174,111,255,.16)!important}
+.footer-brand p,.footer-bottom{color:#9786a9!important}.footer-links{color:#c9b9d9!important}
+.whatsapp{box-shadow:0 8px 26px rgba(37,211,102,.25)!important}
+.eq-chat-window,.eq-chat-modal{color:#f8f3ff}
+@media(max-width:700px){
+ .hero{padding:54px 0 42px!important}
+ .section{padding:54px 0!important}
+ .activity-card{padding:19px!important}
+ .nav-links{background:#0d0718!important;border-bottom-color:rgba(174,111,255,.2)!important}
+ .cta-panel{padding:25px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .eyebrow-dot{animation:eqPulse 1.8s ease-in-out infinite}
+ .btn-gold{background-size:180% 100%!important;animation:eqGlow 5s ease-in-out infinite}
+ @keyframes eqPulse{0%,100%{opacity:1;box-shadow:0 0 8px #b65cff}50%{opacity:.55;box-shadow:0 0 18px #b65cff}}
+ @keyframes eqGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+}
+</style>
