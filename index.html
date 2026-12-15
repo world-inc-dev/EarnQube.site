@@ -71,7 +71,13 @@
     .btn-outline { color: var(--white); background: rgba(255,255,255,.025); border-color: rgba(255,255,255,.14); }
     .btn-outline:hover { border-color: var(--gold); }
     .menu-toggle { display: none; width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--white); font-size: 20px; }
-    .hero { padding: 92px 0 76px; }
+    .hero { padding: 48px 0 42px; }
+    .hero-intro { display:flex; flex-direction:column; align-items:flex-start; max-width:680px; }
+    .hero-trust { margin: 12px 0 0; padding: 7px 11px; border:1px solid rgba(34,197,94,.24); border-radius:12px; background:rgba(34,197,94,.07); }
+    .hero-intro h1 { margin: 14px 0 12px; font-size:clamp(32px,4.5vw,48px); line-height:1.08; letter-spacing:-2px; }
+    .hero-intro .hero-copy { max-width:560px; font-size:14px; line-height:1.6; margin-bottom:0; }
+    .hero-intro .hero-actions { flex-direction:column; align-items:flex-start; gap:9px; margin-top:18px; }
+    .hero-intro .hero-actions .btn { min-width:190px; }
     .hero-grid { display: grid; grid-template-columns: 1fr; align-items: center; gap: 35px; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid var(--line);
@@ -673,6 +679,11 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
     .eq-community-pill i { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 0 rgba(34,197,94,.5); animation:eqLivePulse 1.6s infinite; }
     @keyframes eqLivePulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)} 70%{box-shadow:0 0 0 6px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
     @media(max-width:760px) {
+      .hero { padding:32px 0 28px; }
+      .hero-intro { max-width:100%; }
+      .hero-intro h1 { font-size:clamp(30px,8vw,40px); letter-spacing:-1.5px; }
+      .hero-intro .hero-actions { width:100%; }
+      .hero-intro .hero-actions .btn { width:100%; }
       .topbar .nav { min-height:56px; flex-wrap:wrap; gap:7px; padding:8px 12px; }
       .eq-header-trust { order:3; margin:0; width:100%; justify-content:center; }
       .eq-community-pill { padding:5px 9px; font-size:8px; }
@@ -688,9 +699,6 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
       <a class="brand" href="#home" aria-label="EarnQube home">
         <span class="brand-mark">E</span><span>Earn<span>Qube</span></span>
       </a>
-      <div class="eq-header-trust" aria-label="Trusted EarnQube community">
-        <span class="eq-community-pill"><i aria-hidden="true"></i> TRUSTED COMMUNITY</span>
-      </div>
       <nav class="nav-links" id="siteMenu" aria-label="Main navigation">
         <a href="#activities">Tasks</a>
         <a href="#how-it-works">Guide</a>
@@ -709,8 +717,9 @@ footer{margin-top:24px;background:linear-gradient(135deg,#e8edf4,#edf0f5);border
   <main>
     <section class="hero" id="home">
       <div class="wrap hero-grid">
-        <div>
+        <div class="hero-intro">
           <div class="eyebrow"><span class="eyebrow-dot"></span> DIGITAL ACTIVITIES • LOCAL CURRENCY</div>
+          <div class="hero-trust"><span class="eq-community-pill"><i aria-hidden="true"></i> TRUSTED COMMUNITY</span></div>
           <h1>Explore Online Tasks.<br><span class="gold-text">Discover EarnQube.</span></h1>
           <p class="hero-copy">Explore chats, video tasks, sponsored activities, games and promotions in one place. Check each task’s requirements and local-currency amounts before joining.</p>
           <div class="hero-actions">
