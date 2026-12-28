@@ -1476,3 +1476,32 @@ html, body, #root, .reference-shell {
   font-weight: 900 !important;
   text-shadow: 0 1px 2px rgba(0,0,0,.85) !important;
 }
+
+
+/* Explicit header wordmark visibility; independent of inherited theme colors. */
+.reference-header .header-row .earnqube-wordmark,
+.reference-header .header-row .earnqube-wordmark > span {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 25px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: -1.2px !important;
+  position: relative !important;
+  z-index: 60 !important;
+}
+.reference-header .header-row .earnqube-wordmark > span > span {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #087b4b !important;
+  -webkit-text-fill-color: #087b4b !important;
+}
+.reference-header .header-row {
+  min-height: 76px !important;
+  visibility: visible !important;
+}
