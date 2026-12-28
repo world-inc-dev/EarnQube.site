@@ -1404,13 +1404,7 @@ a[href*="EarnQube.site"] {
 @media(prefers-reduced-motion:reduce) { .stream-image,.image-shimmer { animation:none !important; } }
 
 
-/* EarnQube page background: solid white only; preserve all cards, text, buttons, and layout. */
-html, body, #root, .reference-shell {
-  background: #ffffff !important;
-  background-image: none !important;
-}
-
-
+/* Restored original dark blue gradient page background. */
 /* Looping welcome announcement in the site header */
 .header-welcome-loop {
   width: 100%;
