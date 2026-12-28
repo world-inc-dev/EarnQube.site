@@ -33,7 +33,7 @@ const LOGIN_URL = "https://lofthela.com/user/login.php";
 
 const faqs = ["What is EarnQube.site?", "How can I earn on EarnQube.site?", "Do I need special skills to get started?", "Can I use EarnQube.site from my country?", "How do I get started?", "How do I know which activities are live?", "Is EarnQube.site available on mobile phones?", "Where can I get help if I have a problem?"];
 
-function Logo() { return <a className="reference-logo" href="#top"><span className="logo-spark">✦</span><span>EarnQube<span>.site</span></span></a>; }
+function Logo() { return <a className="reference-logo" href="#top"><span>EarnQube<span>.site</span></span></a>; }
 function RegisterButton({ label = "Register Now" }: { label?: string }) { return <a className="register-button" href={REFERRAL_URL}>{label}<ArrowRight size={15} /></a>; }
 function RegisterBand() { return <div className="register-band"><RegisterButton /></div>; }
 const activityImages: Record<string, string> = {
