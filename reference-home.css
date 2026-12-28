@@ -1441,3 +1441,13 @@ html, body, #root, .reference-shell {
   .header-welcome-track { animation: none; }
   .header-welcome-track span[aria-hidden="true"] { display: none; }
 }
+
+
+/* Keep the header wordmark readable on the white header background. */
+.reference-header .reference-logo,
+.reference-header .reference-logo > span {
+  color: #15231c !important;
+}
+.reference-header .reference-logo > span > span {
+  color: #087b4b !important;
+}
