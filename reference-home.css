@@ -1404,9 +1404,9 @@ a[href*="EarnQube.site"] {
 @media(prefers-reduced-motion:reduce) { .stream-image,.image-shimmer { animation:none !important; } }
 
 
-/* EarnQube page background: solid dark black only; preserve all cards, text, buttons, and layout. */
+/* EarnQube page background: solid white only; preserve all cards, text, buttons, and layout. */
 html, body, #root, .reference-shell {
-  background: #050505 !important;
+  background: #ffffff !important;
   background-image: none !important;
 }
 
