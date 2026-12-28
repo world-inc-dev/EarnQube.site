@@ -1623,3 +1623,19 @@ a[href*="EarnQube.site"] {
   color: #064e3b !important;
   -webkit-text-fill-color: #064e3b !important;
 }
+
+
+/* Match the EarnQube wordmark to the green login-button gradient. */
+.reference-header .header-row .earnqube-wordmark,
+.reference-header .header-row .earnqube-wordmark > span {
+  background: linear-gradient(135deg, #087b4b, #12a66a) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.reference-header .header-row .earnqube-wordmark > span > span {
+  background: inherit !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
