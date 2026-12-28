@@ -1478,8 +1478,8 @@ a[href*="EarnQube.site"] {
   display: inline-flex !important;
   visibility: visible !important;
   opacity: 1 !important;
-  color: #000000 !important;
-  -webkit-text-fill-color: #000000 !important;
+  color: #064e3b !important;
+  -webkit-text-fill-color: #064e3b !important;
   font-family: 'Manrope', sans-serif !important;
   font-size: 25px !important;
   font-weight: 900 !important;
@@ -1615,3 +1615,11 @@ a[href*="EarnQube.site"] {
 .region-grid i,
 .trusted b,
 .stars { color: #ffbd59 !important; }
+
+
+/* EarnQube wordmark: deep green brand color. */
+.reference-header .header-row .earnqube-wordmark,
+.reference-header .header-row .earnqube-wordmark > span {
+  color: #064e3b !important;
+  -webkit-text-fill-color: #064e3b !important;
+}
