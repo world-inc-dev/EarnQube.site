@@ -37,16 +37,16 @@ function Logo() { return <a className="reference-logo" href="#top"><span classNa
 function RegisterButton({ label = "Register Now" }: { label?: string }) { return <a className="register-button" href={REFERRAL_URL}>{label}<ArrowRight size={15} /></a>; }
 function RegisterBand() { return <div className="register-band"><RegisterButton /></div>; }
 const activityImages: Record<string, string> = {
-  "Watch Videos & Earn": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80",
-  "Click Paid Ads & Earn": "https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=900&q=80",
-  "Paid Trivia": "https://images.unsplash.com/photo-1606322619070-bc7e8a7f9e6e?auto=format&fit=crop&w=900&q=80",
-  "Paid WhatsApp Status Views": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
-  "Listen to Paid Music": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80",
-  "Bonus": "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=900&q=80",
-  "Daily Login Bonus": "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=900&q=80",
-  "Wheel Spin & Win": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80",
-  "Play Games & Earn": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
-  "Invite & Earn": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+  "Watch Videos & Earn": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=85",
+  "Click Paid Ads & Earn": "https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=900&q=85",
+  "Paid Trivia": "https://images.unsplash.com/photo-1606322619070-bc7e8a7f9e6e?auto=format&fit=crop&w=900&q=85",
+  "Paid WhatsApp Status Views": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85",
+  "Listen to Paid Music": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=85",
+  "Bonus": "https://images.unsplash.com/photo-1513208434107-6a1dd2f2f4f5?auto=format&fit=crop&w=900&q=85",
+  "Daily Login Bonus": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85",
+  "Wheel Spin & Win": "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=85",
+  "Play Games & Earn": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85",
+  "Invite & Earn": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85",
 };
 function StreamCard({ stream }: { stream: typeof streams[number] }) {
   const [active, setActive] = useState(false);
