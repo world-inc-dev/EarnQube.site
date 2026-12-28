@@ -1451,3 +1451,28 @@ html, body, #root, .reference-shell {
 .reference-header .reference-logo > span > span {
   color: #087b4b !important;
 }
+
+
+/* Final contrast override for the white header and scrolling announcement. */
+.reference-header .header-row .reference-logo,
+.reference-header .header-row .reference-logo > span {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+.reference-header .header-row .reference-logo > span > span {
+  color: #087b4b !important;
+  -webkit-text-fill-color: #087b4b !important;
+}
+.reference-header .header-welcome-loop {
+  color: #ffffff !important;
+  background: #043b2b !important;
+  border-bottom: 2px solid #16a765 !important;
+  font-weight: 900 !important;
+}
+.reference-header .header-welcome-track,
+.reference-header .header-welcome-track span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.85) !important;
+}
