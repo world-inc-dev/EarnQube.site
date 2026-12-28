@@ -1409,3 +1409,35 @@ html, body, #root, .reference-shell {
   background: #050505 !important;
   background-image: none !important;
 }
+
+
+/* Looping welcome announcement in the site header */
+.header-welcome-loop {
+  width: 100%;
+  overflow: hidden;
+  padding: 9px 0;
+  color: #eafff1;
+  background: linear-gradient(90deg, #064e32, #087b4b, #064e32);
+  border-bottom: 1px solid rgba(74, 222, 128, .35);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+.header-welcome-track {
+  display: flex;
+  width: max-content;
+  animation: EarnQubeWelcomeMarquee 25s linear infinite;
+}
+.header-welcome-track span {
+  flex: 0 0 auto;
+  padding-right: 70px;
+  white-space: nowrap;
+}
+@keyframes EarnQubeWelcomeMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-welcome-track { animation: none; }
+  .header-welcome-track span[aria-hidden="true"] { display: none; }
+}
