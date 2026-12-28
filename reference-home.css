@@ -1499,3 +1499,119 @@ a[href*="EarnQube.site"] {
   min-height: 76px !important;
   visibility: visible !important;
 }
+
+
+/* EarnQube brand palette restored: emerald green, deep blue and warm orange. */
+:root {
+  --px-ink: #f4f8ff;
+  --px-muted: #b8c7d8;
+  --px-green: #12a66a;
+  --px-green-dark: #087b4b;
+  --px-line: rgba(148, 183, 211, .22);
+  --px-soft: #102d49;
+  --px-white: #ffffff;
+}
+
+/* Keep the dark navy canvas while restoring bright, readable brand typography. */
+.reference-hero h1,
+.section-title h2,
+.regions-section h2 { color: #f5f9ff !important; }
+.reference-hero > p,
+.section-title > p,
+.regions-section > p { color: #c2d0df !important; }
+.trusted { color: #b5c5d6 !important; }
+.joined-row { color: #c2d0df !important; }
+.joined-row strong { color: #ffffff !important; }
+.tiny-label,
+.reference-hero h1 em,
+.section-title h2 em,
+.regions-section h2 em { color: #39d98a !important; }
+.member-pill {
+  color: #c9f7df !important;
+  background: rgba(8, 123, 75, .22) !important;
+  border-color: rgba(57, 217, 138, .42) !important;
+}
+.hero-secondary {
+  color: #eaf3ff !important;
+  background: #153a5a !important;
+  border-color: rgba(116, 176, 224, .4) !important;
+}
+.hero-secondary:hover { color: #ffffff !important; background: #1b527b !important; }
+.joined-row .mini-people b { border-color: #123451 !important; }
+
+/* Green primary actions, blue secondary details and orange highlights. */
+.header-start,
+.register-button,
+.hero-primary,
+.chat-now { background: linear-gradient(135deg, #12a66a, #087b4b) !important; }
+.header-start:hover,
+.register-button:hover,
+.hero-primary:hover,
+.chat-now:hover { background: linear-gradient(135deg, #18bd7b, #096b45) !important; }
+.header-login {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #087b4b, #12a66a) !important;
+  border: 1px solid #39d98a !important;
+  box-shadow: 0 5px 16px rgba(18, 166, 106, .25) !important;
+}
+.header-login:hover {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #145b91, #087b4b) !important;
+  border-color: #79bfff !important;
+}
+.reference-header .header-row .earnqube-wordmark,
+.reference-header .header-row .earnqube-wordmark > span {
+  color: #102d49 !important;
+  -webkit-text-fill-color: #102d49 !important;
+}
+.reference-header .header-row .earnqube-wordmark > span > span {
+  color: #087b4b !important;
+  -webkit-text-fill-color: #087b4b !important;
+}
+.header-welcome-loop {
+  color: #ffffff !important;
+  background: linear-gradient(90deg, #07543f 0%, #087b4b 48%, #145b91 100%) !important;
+  border-bottom-color: #f3a83b !important;
+}
+
+/* Blue-green mobile navigation with a restrained orange hover accent. */
+@media (max-width: 768px) {
+  .reference-nav {
+    background: linear-gradient(180deg, #123d5e 0%, #082b46 100%) !important;
+    border-color: rgba(75, 163, 220, .4) !important;
+    box-shadow: 0 16px 30px rgba(2, 15, 29, .55) !important;
+  }
+  .reference-nav a:hover,
+  .reference-nav a:focus-visible {
+    color: #ffc36b !important;
+    background: rgba(18, 166, 106, .18) !important;
+  }
+}
+
+/* Restore the original EarnQube activity palette while retaining dark activity cards. */
+.stream-image-wrap::after {
+  background: linear-gradient(90deg, rgba(8, 123, 75, .25), rgba(20, 91, 145, .22), rgba(243, 168, 59, .22)) !important;
+}
+.reference-stream.violet { background: linear-gradient(145deg, #163d68, #10233d) !important; }
+.reference-stream.gold { background: linear-gradient(145deg, #694313, #202d43) !important; }
+.reference-stream.teal { background: linear-gradient(145deg, #075b5c, #102d49) !important; }
+.reference-stream.green { background: linear-gradient(145deg, #07543f, #102d49) !important; }
+.reference-stream.pink { background: linear-gradient(145deg, #71451b, #1b2b43) !important; }
+.reference-stream.purple { background: linear-gradient(145deg, #164b70, #172b43) !important; }
+.reference-stream.blue { background: linear-gradient(145deg, #174f83, #172b43) !important; }
+.stream-title h3 { color: #f7fbff !important; }
+.stream-title p { color: #c5d5e5 !important; }
+
+/* Blue-toned regional section and orange star/highlight details. */
+.regions-section {
+  background: linear-gradient(135deg, #123b5b, #0e2b47) !important;
+}
+.region-grid > div {
+  background: rgba(20, 61, 91, .88) !important;
+  border-color: rgba(116, 176, 224, .25) !important;
+}
+.region-grid b { color: #f1f7ff !important; }
+.region-grid small { color: #bfd0df !important; }
+.region-grid i,
+.trusted b,
+.stars { color: #ffbd59 !important; }
